@@ -1,9 +1,5 @@
 module.exports = async function (context, req) {
-  const ip =
-    req.headers["x-forwarded-for"] || req.headers["x-client-ip"] || "unknown";
-
-  const button = req.body?.button || "unknown";
-  const timestamp = req.body?.timestamp || new Date().toISOString();
+  const { ip, button, timestamp } = req.body;
 
   context.log(
     `Button clicked by IP: ${ip}, button: ${button}, time: ${timestamp}`,
